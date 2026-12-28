@@ -1,4 +1,4 @@
 interface:
-  display_name: "开组会 · Lab Meeting"
-  short_description: "Bring your agents into one Codex lab meeting"
+  display_name: "开组会！ · AI Lab Meeting"
+  short_description: "Invite Gemini, Grok Bot and Claude into one Codex chat"
   default_prompt: "Use $lab-meeting to check which agents can join this Codex chat. Preview a greeting locally without sending it or reading project files."

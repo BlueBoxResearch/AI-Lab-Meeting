@@ -1,8 +1,8 @@
-# Bring other agents into one Codex conversation
+# AI Lab Meeting · Connect Gemini, Grok Bot and Claude
 
 [中文](agents.md) · [Installation and meeting guide](usage.en.md) · [English home](../README.en.md)
 
-Open this repository in Codex and send this request.
+Open your local copy of [AI-Lab-Meeting](https://github.com/BlueBoxResearch/AI-Lab-Meeting) in Codex and send this request.
 
 > Install lab-meeting in this project and keep my existing customizations. Chair the meeting. Use the official local Antigravity CLI to invite Gemini and Claude separately. Check whether an authorized tool can reach my Grok Bot. Tell me if I need to sign in. Start with a dry run of the paper plane example. Show me how each agent connects, what’s missing, and exactly what each would receive. Don’t send anything or make any paid model calls yet.
 

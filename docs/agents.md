@@ -1,8 +1,8 @@
-# 在一个 Codex 对话里召集其他 Agent
+# 开组会！接入 Gemini、Grok Bot 和 Claude
 
 [English](agents.en.md) · [安装与主持流程](usage.md) · [中文首页](../README.md)
 
-在 Codex 中打开这份源码，把下面这段话发给它。
+在 Codex 中打开 [AI-Lab-Meeting](https://github.com/BlueBoxResearch/AI-Lab-Meeting) 的本地源码，把下面这段话发给它。
 
 > 帮我在当前项目安装 lab-meeting，保留已有的自定义设置。请你主持组会，用本机官方 Antigravity CLI 分别邀请 Gemini 和 Claude，查看你能否通过已授权的工具联系我的 Grok Bot。需要我登录时告诉我。先拿纸飞机示例预演，列出每位成员的接入方式、还缺什么、准备发给谁和发什么。先别发送，也别调用付费模型。
 

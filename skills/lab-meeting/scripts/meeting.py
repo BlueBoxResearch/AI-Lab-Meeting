@@ -1,4 +1,4 @@
-"""Lab Meeting: local evidence packets, independent replies and a focused rebuttal."""
+"""AI Lab Meeting brings independent reviews and a focused follow-up into Codex."""
 from __future__ import annotations
 
 import argparse
@@ -574,7 +574,7 @@ DEMO_EN = {
 
 def demo_zh():
     labels = {
-        "title": "开组会 · 离线演示 | 虚构数据和台词，无网络请求",
+        "title": "开组会！离线演示 | 虚构数据和台词，无网络请求",
         "chair": "主持人", "first": "独立判断", "cross": "互评", "focus": "只交换顺序足够吗？",
         "finding": "散会", "next_test": "下次", "reopen_if": "改判",
     }
@@ -600,7 +600,7 @@ def demo_zh():
 
 def demo_en():
     labels = {
-        "title": "Lab Meeting · Offline demo | Fictional data and dialogue. No network requests.",
+        "title": "AI Lab Meeting · Offline demo | Fictional data and dialogue. No network requests.",
         "chair": "Chair", "first": "Independent reviews", "cross": "Cross-review",
         "focus": "Would reversing the order be enough?",
         "finding": "Decision", "next_test": "Next test", "reopen_if": "Reopen if",

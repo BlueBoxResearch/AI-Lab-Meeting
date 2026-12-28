@@ -1,14 +1,16 @@
-# Research Skills · 开组会
+# 开组会！
 
-[English](README.en.md) · [下载技能包](https://github.com/BlueBoxResearch/research-skills/releases/latest) · [接入其他 Agent](docs/agents.md) · [使用指南](docs/usage.md) · [MIT](LICENSE)
+**在一个 Codex 对话里，拥有自己的 AI 课题组。**
 
-**让 Codex 召集你自己的 Gemini、Grok Bot 和 Claude。你只用留在当前对话里。**
+[English](README.en.md) · [下载技能包](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/latest/download/lab-meeting.zip) · [接入其他 Agent](docs/agents.md) · [使用指南](docs/usage.md) · [更新记录](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases)
 
-> 开组会。上次那张图我重画了。请大家看看，原来的结论还站得住吗？
+> 开组会！昨天那组数据我们已经排除了。看完今天补的对照，大家还坚持原来的结论吗？
 
-做研究时，最费劲的一次转述，往往是那句「等等，这个结论我们昨天已经推翻了」。Codex 刚陪你查完原始记录，换个窗口请另一个 Agent 看看，你又得从头讲一遍。
+你和 Codex 刚查完原始记录，想听听 Gemini 的意见。打开另一个对话框，却得先解释一遍昨天的结论为什么作废。
 
-我们想把这个过程倒过来。**让熟悉项目的 Codex 把其他 Agent 请进来。** 它带上最新进度、证据和已经撤回的判断，分别听取意见，再挑出最值得追问的一处分歧。讨论结束，写代码、查数据、验证判断的还是同一个 Codex。
+**「开组会！」（AI Lab Meeting）** 是一个让 Codex 召集其他 Agent 的科研技能。Codex 把核实过的进度、证据和已撤回的判断整理成一份简报，分别交给你接入的 Gemini、Grok Bot 和 Claude。等大家独立回答后，Codex 再挑出一处分歧，带回去追问。
+
+散会后，你可以接着说「那就按刚才的方案，把图重画一遍」。还是原来那个 Codex，接着用原来的项目做验证。
 
 ## 第一次组会，我们先打了个招呼
 
@@ -18,7 +20,7 @@
 
 ## 把组员请到你的 Codex 里
 
-下载 [lab-meeting.zip](https://github.com/BlueBoxResearch/research-skills/releases/latest/download/lab-meeting.zip)，把其中的 `lab-meeting/` 放进项目的 `.agents/skills/`。也可以直接复制 [技能目录](skills/lab-meeting)。保留已有的同名自用版。需要 Python 3.10 或更高版本，只用标准库。
+下载 [lab-meeting.zip](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/latest/download/lab-meeting.zip)，把其中的 `lab-meeting/` 放进项目的 `.agents/skills/`。也可以直接复制 [技能目录](skills/lab-meeting)。保留已有的同名自用版。需要 Python 3.10 或更高版本，只用标准库。
 
 在新对话里把这段话交给 Codex。
 
@@ -55,4 +57,4 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py demo --lang zh
 
 **分享什么由你决定。** 说「只预演」就能先看要发给每位成员的文字。原始记录和会议目录留在仓库外。分享前检查可识别信息和未公开内容，别把登录凭据写进简报。
 
-[主持规则](skills/lab-meeting/SKILL.md) · [手动转交与可选 API](docs/usage.md) · [参与开发](CONTRIBUTING.md)
+[主持规则](skills/lab-meeting/SKILL.md) · [手动转交与可选 API](docs/usage.md) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)

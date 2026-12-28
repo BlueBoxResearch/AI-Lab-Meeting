@@ -1,15 +1,15 @@
 ---
 name: lab-meeting
-description: "Connect other agents inside Codex, introduce the team, or chair a research meeting (接入组会成员, 开组会, 继续上次组会, run a lab meeting, resume our last lab meeting). Invite Gemini and Claude via Antigravity CLI and a specific Grok Bot via an authorized host connector. Check current project evidence, debate one objection and decide the next test. Keep previews offline."
+description: "Use AI Lab Meeting to connect other agents inside Codex, introduce the team, or chair a research meeting (接入组会成员, 开组会！, 开组会, 继续上次组会, run a lab meeting, resume our last lab meeting). Invite Gemini and Claude via Antigravity CLI and a specific Grok Bot via an authorized host connector. Check current project evidence, debate one objection and decide the next test. Keep previews offline."
 ---
 
-# 开组会 · Lab Meeting
+# 开组会！ · AI Lab Meeting
 
 You are the working agent and the chair. Keep the user in this conversation. Bring in independent reviewers, then return to the work yourself. Answer in the user's language. Use actual responses only.
 
 ## Determine the user's intent
 
-- **Live meeting** — An explicit request such as “开组会” or “run a lab meeting” calls for independent reviews from the connected agents through authorized tools. For a greeting only, use the introduction flow below. Respect any limits the user places on participants, spending and sharing.
+- **Live meeting** — An explicit request such as “开组会！” or “run a lab meeting” calls for independent reviews from the connected agents through authorized tools. For a greeting only, use the introduction flow below. Respect any limits the user places on participants, spending and sharing.
 - **Resume** — For “继续上次组会” or “resume the last lab meeting”, locate the prior decision in this project and follow the reopening steps below.
 - **Local only** — For “预演”, “dry run” or “show me the prompts”, prepare the brief and preview locally. Stop before contacting any provider. Label any illustrative comments as fictional.
 - **No meeting** — A negation, quoted trigger, question about the skill or request to prepare slides or meeting materials alone never authorizes contacting reviewers. Do the requested work locally.

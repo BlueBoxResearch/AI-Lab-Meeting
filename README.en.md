@@ -1,14 +1,16 @@
-# Research Skills · Lab Meeting
+# AI Lab Meeting
 
-[简体中文](README.md) · [Download the skill](https://github.com/BlueBoxResearch/research-skills/releases/latest) · [Connect your agents](docs/agents.en.md) · [User guide](docs/usage.en.md) · [MIT](LICENSE)
+**Your own AI research group, in one Codex conversation.**
 
-**Bring your own Gemini, Grok Bot and Claude into the Codex conversation where you already work.**
+[简体中文](README.md) · [Download the skill](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/latest/download/lab-meeting.zip) · [Connect your agents](docs/agents.en.md) · [User guide](docs/usage.en.md) · [Releases](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases)
 
-> Run a lab meeting. I redrew the figure we discussed last time. Does our conclusion still hold?
+> Run a lab meeting. We ruled out yesterday’s data. Does today’s control change anyone’s mind?
 
-The part of getting a second opinion that keeps tripping us up is having to say, “Wait, we ruled that out yesterday.” Codex was there when you checked the raw data. Open a new chat with another agent and you have to tell the whole story again.
+You and Codex just finished checking the raw data. You want Gemini’s opinion, but a new chat means explaining all over again why yesterday’s conclusion fell apart.
 
-**Let the agent that knows the project invite the others.** Codex briefs them on what changed, which evidence matters and what you’ve already ruled out. It collects independent answers, picks a disagreement worth pursuing and brings it back to the group. The same Codex can then check the data or write the code to settle it.
+**AI Lab Meeting** is a Codex skill that brings your other agents into that conversation. Codex prepares a brief with the latest evidence, progress and corrections. Your connected Gemini, Grok Bot and Claude respond independently. Codex then picks a disagreement worth pursuing and asks the group to take a second look.
+
+When the meeting ends, say “Let’s redraw the figure the way we discussed.” The same Codex can get to work in the same project.
 
 ## Our first meeting started with a hello
 
@@ -18,7 +20,7 @@ The part of getting a second opinion that keeps tripping us up is having to say,
 
 ## Invite your own agents
 
-Download [lab-meeting.zip](https://github.com/BlueBoxResearch/research-skills/releases/latest/download/lab-meeting.zip) and put the enclosed `lab-meeting/` folder in your project’s `.agents/skills/`. You can also copy the [skill directory](skills/lab-meeting). Preserve any existing custom version. The scripts use only the Python 3.10+ standard library.
+Download [lab-meeting.zip](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/latest/download/lab-meeting.zip) and put the enclosed `lab-meeting/` folder in your project’s `.agents/skills/`. You can also copy the [skill directory](skills/lab-meeting). Preserve any existing custom version. The scripts use only the Python 3.10+ standard library.
 
 Start a new Codex conversation and try this prompt.
 
@@ -55,4 +57,4 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py demo --lang en
 
 **You control what leaves the project.** Ask for a dry run to see each outgoing prompt. Keep source records and meeting folders outside this repository. Check for identifying details and unpublished material before sharing. Keep credentials out of the brief.
 
-[Chair instructions](skills/lab-meeting/SKILL.md) · [Relay and optional API routes](docs/usage.en.md) · [Contribute](CONTRIBUTING.en.md)
+[Chair instructions](skills/lab-meeting/SKILL.md) · [Relay and optional API routes](docs/usage.en.md) · [Contribute](CONTRIBUTING.en.md) · [MIT](LICENSE)

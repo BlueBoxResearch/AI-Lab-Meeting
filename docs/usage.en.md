@@ -1,6 +1,8 @@
-# Chair a lab meeting
+# AI Lab Meeting · User guide
 
 [English home](../README.en.md) · [中文指南](usage.md) · [Chair instructions](../skills/lab-meeting/SKILL.md)
+
+The repository is `AI-Lab-Meeting`. Keep the installed folder name `lab-meeting` and ask Codex to “run a lab meeting” or type `$lab-meeting`.
 
 ## 1. Try it without an account
 

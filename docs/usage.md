@@ -1,6 +1,8 @@
-# 主持一场组会 · Chair a meeting
+# 开组会！使用指南
 
 [中文首页](../README.md) · [English guide](usage.en.md) · [主持规则](../skills/lab-meeting/SKILL.md)
+
+仓库名是 `AI-Lab-Meeting`。安装时保留文件夹名 `lab-meeting`，在 Codex 里说「开组会！」或输入 `$lab-meeting` 即可使用。
 
 ## 1. 先在本机试跑
 

@@ -1,4 +1,4 @@
-# Contributing to Lab Meeting
+# Contributing to AI Lab Meeting
 
 [简体中文](CONTRIBUTING.md) · [Home](README.en.md) · [User guide](docs/usage.en.md)
 

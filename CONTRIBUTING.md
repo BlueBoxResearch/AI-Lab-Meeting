@@ -1,4 +1,4 @@
-# 参与开组会
+# 参与「开组会！」的开发
 
 [English](CONTRIBUTING.en.md) · [首页](README.md) · [操作指南](docs/usage.md)
 
