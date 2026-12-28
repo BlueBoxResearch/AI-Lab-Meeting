@@ -1,0 +1,20 @@
+{
+  "revision": "planes-01",
+  "question": "Plane B flew 70 cm farther on average. Should we switch to fold B for the next trial?",
+  "progress": [
+    "We finished the first indoor trial with one plane of each fold, both made from the same kind of paper."
+  ],
+  "withdrawn": [
+    "We initially counted 20 throws as 20 independent planes."
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "text": "We threw each plane ten times. A averaged 6.4 m and B averaged 7.1 m."
+    },
+    {
+      "id": "E2",
+      "text": "One person threw A ten times before throwing B. We never varied the planes, builder or order."
+    }
+  ]
+}

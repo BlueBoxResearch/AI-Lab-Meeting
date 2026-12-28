@@ -1,0 +1,37 @@
+name: "问题与建议 · Report or propose a change"
+description: "用虚构示例描述问题或用例。 Use a fictional example."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        不要上传密钥、真实纪要或未公开材料。安全问题请先寻求私下联系。
+        Keep secrets and real meeting records private. Request a private channel for security issues.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "类型 · Kind"
+      options:
+        - "故障 · Bug"
+        - "文档 · Documentation"
+        - "功能建议 · Feature request"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "场景和步骤 · Scenario and steps"
+      description: "可写复现命令，或描述要做的决定。 Include a command or the decision you need to make."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "实际与预期 · Current and expected behavior"
+      description: "怎样验证问题已解决？ How would you verify the improvement?"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "系统、Python、版本和运行方式 · OS, Python, version and mode"
+      placeholder: "Linux, Python 3.11, main, offline demo"

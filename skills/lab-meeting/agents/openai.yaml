@@ -1,0 +1,4 @@
+interface:
+  display_name: "开组会 · Lab Meeting"
+  short_description: "Review project evidence and choose the next test"
+  default_prompt: "Use $lab-meeting to run a local dry run for my current project. Show me the question and evidence before sharing anything."
