@@ -44,6 +44,10 @@ Keep the mapping from evidence IDs to raw files local. Put only facts that every
 
 ## 4. Choose how to collect replies
 
+### Invite Gemini, Claude and Grok Bot from Codex
+
+[Connect your agents](agents.en.md) explains how to set up the official Antigravity CLI and an authorized Bot tool. Check recipients and content with `preview ROOM --team`. Then `convene` calls the CLI. Codex contacts the Bot separately and uses `record-bot` for its reply. The following two routes are alternatives.
+
 ### Relay through tools you already use
 
 ```bash
@@ -80,7 +84,7 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview ROOM --api --sea
 python -B -X utf8 skills/lab-meeting/scripts/meeting.py send ROOM --seats claude gemini --approve API_HASH
 ```
 
-Omitting `--seats` selects all eligible reviewers. Three reviewers across two full rounds can make six requests. Only `send` contacts providers from this script. There are no automatic retries. Avoid relaying a request you already sent.
+Omitting `--seats` selects all eligible reviewers. Three reviewers across two full rounds can make six requests. In API mode, `send` contacts providers. Calling the xAI API does not reach a particular Grok Bot. There are no automatic retries. Avoid relaying a request you already sent.
 
 ## 5. Check attendance and challenge an argument
 
@@ -91,7 +95,7 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py review ROOM --seats clau
 
 Use `status` at any time. Run `review` once after checking at least two valid first replies in `receipts/<revision>/first/`. With one respondent, skip cross-review. In the generated `review.json`, fill in the dispute under `focus` and summarize each position under `points`. Remove identifying details. Preserve the seat keys, `revision` and `first_sha256`.
 
-Repeat the chosen route with `--cross` on both preview and record or send. Use the fresh hash. Each reviewer sees the brief, their own earlier position and the other reviewers' anonymized points. Check whether they actually addressed an objection.
+Add `--cross` to the preview and each dispatch or recording command in your chosen route. Use the fresh hash. Each reviewer sees the brief, their own earlier position and the other reviewers' anonymized points. Check whether they actually addressed an objection.
 
 ```bash
 python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview ROOM --cross --seats claude gemini

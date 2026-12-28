@@ -1,72 +1,58 @@
-# Research Skills
+# Research Skills · Lab Meeting
 
-[简体中文](README.md) · [User guide](docs/usage.en.md) · [Contributing](CONTRIBUTING.en.md) · [Example brief](examples/paper-planes-en/brief.json) · [MIT license](LICENSE)
+[简体中文](README.md) · [Download the skill](https://github.com/BlueBoxResearch/research-skills/releases/latest) · [Connect your agents](docs/agents.en.md) · [User guide](docs/usage.en.md) · [MIT](LICENSE)
 
-Research skills for Codex. Each skill lives in a self-contained folder, so you can install just the one you need.
+**Bring your own Gemini, Grok Bot and Claude into the Codex conversation where you already work.**
 
-| Skill | When to use it | First prompt |
+> Run a lab meeting. I redrew the figure we discussed last time. Does our conclusion still hold?
+
+The part of getting a second opinion that keeps tripping us up is having to say, “Wait, we ruled that out yesterday.” Codex was there when you checked the raw data. Open a new chat with another agent and you have to tell the whole story again.
+
+**Let the agent that knows the project invite the others.** Codex briefs them on what changed, which evidence matters and what you’ve already ruled out. It collects independent answers, picks a disagreement worth pursuing and brings it back to the group. The same Codex can then check the data or write the code to settle it.
+
+## Our first meeting started with a hello
+
+![An English rendering of the first meeting. Claude checks figures, Gemini investigates anomalies, Grok Bot captures open questions, and Codex tests the ideas.](docs/images/first-meeting.en.png)
+
+*Translated and redrawn from our first conversation with personal details removed. The model names reflect the accounts available at the time. Your lineup may differ.*
+
+## Invite your own agents
+
+Download [lab-meeting.zip](https://github.com/BlueBoxResearch/research-skills/releases/latest/download/lab-meeting.zip) and put the enclosed `lab-meeting/` folder in your project’s `.agents/skills/`. You can also copy the [skill directory](skills/lab-meeting). Preserve any existing custom version. The scripts use only the Python 3.10+ standard library.
+
+Start a new Codex conversation and try this prompt.
+
+> $lab-meeting Help me connect my agents. Check which Gemini and Claude models my local Antigravity CLI offers. See whether an authorized tool can reach my Grok Bot. Tell me if I need to sign in. Show me what’s available and what’s missing before sending any messages.
+
+| Participant | How they join | What Codex checks |
 | --- | --- | --- |
-| [Lab Meeting · 开组会](skills/lab-meeting) | Review the evidence and choose the next experiment | `$lab-meeting Run a local dry run. Show me only the brief.` |
+| **Codex** | Chairs the current conversation with access to the project | Returns to the source evidence and recommends a next step |
+| **Gemini** | An independent session in the official Antigravity CLI | Reported model ID and complete response |
+| **Claude** | A separate session in the same CLI, subject to account availability | Its own model ID, with no silent substitution |
+| **Grok Bot** | An authorized Codex tool or subagent that reaches your chosen Bot | The Bot, the task and its reply. Direct xAI API calls are separate |
 
-## Lab Meeting · 开组会
+Bring your own accounts and Bot connector. Meetings can run with a partial team. If only one outside reviewer replies, Codex explains why it skipped cross-review. [Follow the connection guide](docs/agents.en.md)
 
-**Should you repeat the measurement or make more samples?**
+**Once connected, try these three prompts.** Live greetings and reviews use your accounts’ quotas.
 
-Lab Meeting is a research review skill for Codex. Ask it to run a lab meeting. Codex checks the project and prepares a brief you can share. Once connected, Claude, Gemini and Grok review the evidence independently and challenge each other’s reasoning. You leave with a next test and a clear condition for changing your mind.
+1. **“Run a lab meeting. Just say hello, with no project details.”** Codex sends a greeting and shows the words of those who replied.
+2. **“Run a lab meeting on today’s results. Find the one point worth arguing about.”** Codex checks the sources and shares the same approved facts with each reviewer. They answer independently before seeing each other’s objections.
+3. **“Resume our last lab meeting. I added the control. Does that change the decision?”** Codex compares the new evidence with the condition the group agreed would change its mind.
 
-### Would you switch to fold B?
+## The question that changed tomorrow’s experiment
 
-> **Chair**　Our B plane flew 70 cm farther on average. Should we switch?<br>
-> **Evidence check**　We threw each plane ten times. We still have just one plane per fold.<br>
-> **Alternative explanation**　A always flew first. Would B still win if we reversed the order?<br>
-> **Experiment design**　Give each builder a fresh pair of sheets. Alternate which plane flies first.<br>
-> **Decision**　This B plane flew farther. Test freshly folded pairs before adopting the design.
+> **Question**　Fold B flew 70 cm farther on average. Should we switch tomorrow?<br>
+> **First round**　We always threw A first. Maybe we got better with practice.<br>
+> **Follow-up**　Would throwing B first settle it?<br>
+> **Objection**　We folded one plane of each kind. Even if B wins again, we might just have made a particularly good plane.<br>
+> **Decision**　Have several people each fold a fresh pair. Half start with A. Compare distances within pairs before switching designs.
 
-This fictional exchange illustrates the kind of decision a meeting can produce. The demo counts none of these lines as model replies.
+This is a [fictional offline example](examples/paper-planes-en/brief.json). Try it from the repository root without signing in.
 
-## Try the offline demo
-
-From the repository root, run the following command with Python 3.10 or later. It uses the standard library and needs no keys or network connection.
-
-```bash
+```sh
 python -B -X utf8 skills/lab-meeting/scripts/meeting.py demo --lang en
 ```
 
-Look for two simulated rounds followed by **Decision**, **Next test** and **Reopen if**. Use `--lang zh` for Chinese. The demo removes its temporary meeting folder on exit.
+**You control what leaves the project.** Ask for a dry run to see each outgoing prompt. Keep source records and meeting folders outside this repository. Check for identifying details and unpublished material before sharing. Keep credentials out of the brief.
 
-## Bring it into your project
-
-Download `lab-meeting.zip` from **Releases** and extract its `lab-meeting/` folder into `.agents/skills/` in your project. If you have the source, copy the entire [lab-meeting folder](skills/lab-meeting) there instead. Check for `.agents/skills/lab-meeting/SKILL.md`. Keep any existing version you have customized. Open your project in Codex and try one of these prompts.
-
-| What you want | What to say |
-| --- | --- |
-| Check what would be shared | “Run a lab meeting as a local dry run. Show me the brief.” |
-| Choose an experiment | “Run a lab meeting. Should we repeat the measurement or make new samples?” |
-| Review new evidence | “Resume the last lab meeting. Did the new samples change our decision?” |
-
-The Chinese prompts **开组会** and **继续上次组会** work too. You can invoke the skill explicitly with `$lab-meeting`. See the [usage guide](docs/usage.en.md) for setup and commands.
-
-## How a meeting works
-
-1. **Frame the decision.** Codex checks the current project, labels the evidence and flags earlier conclusions you have withdrawn. You control which facts can leave the project.
-2. **Collect independent answers.** Each reviewer sees the same brief and a separate assignment. No reviewer sees another answer in this round.
-3. **Test the disagreement.** Codex removes names from the key arguments. With at least two verified respondents, reviewers can challenge each other’s reasoning and say what would change their minds.
-4. **Make the call.** Codex checks the arguments against the sources and records the finding, dissent, next test and conditions for reopening the question. The next meeting starts there.
-
-## Connect reviewers
-
-**Relay is the default.** Codex previews each prompt locally, then uses tools you have authorized to deliver it and record the actual reply. The record identifies relayed replies separately from direct API responses. Missing reviewers are listed as absent. The skill does not import your chat history from other apps.
-
-**Direct API calls are optional and may incur charges.** Each selected provider needs an API key and model ID. A desktop sign-in or subscription does not configure these settings. Preview the API round before explicitly sending it.
-
-Keep real meeting folders outside this repository. Include only material you can share with every selected reviewer, including in the follow-up round. Check the preview for sensitive details in notes, data and filenames. If the prompts change, preview them again and use the new approval hash.
-
-## Contribute
-
-[SKILL.md](skills/lab-meeting/SKILL.md) guides the chair. Python scripts prepare prompts, check receipts and carry decisions forward. See the [contributing guide](CONTRIBUTING.en.md) before adding an adapter, changing a fixture or reporting an issue.
-
-```bash
-python -B -X utf8 -m unittest discover -s tests -v
-```
-
-Tests use local fixtures and simulated responses. Please use fictional data when reporting issues and keep meeting records, keys and unpublished work private.
+[Chair instructions](skills/lab-meeting/SKILL.md) · [Relay and optional API routes](docs/usage.en.md) · [Contribute](CONTRIBUTING.en.md)

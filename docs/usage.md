@@ -45,7 +45,11 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview examples/paper-p
 
 ## 4. 选择一种接入方式
 
-### 默认由主持人转交
+### 在 Codex 里接入 Gemini、Claude 和 Grok Bot
+
+按[接入其他 Agent](agents.md)配置官方 Antigravity CLI 和已授权的 Bot 工具。用 `preview ROOM --team` 核对接收者和内容，再由 `convene` 调用 CLI。Grok Bot 由 Codex 的连接器单独联系，收到答复后用 `record-bot` 回填。下文另列两种途径。
+
+### 通过其他已有工具转交
 
 ```bash
 python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview ROOM
@@ -81,7 +85,7 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview ROOM --api --sea
 python -B -X utf8 skills/lab-meeting/scripts/meeting.py send ROOM --seats claude gemini --approve API_HASH
 ```
 
-省略两条命令的 `--seats` 时默认选择所有可用座位，首轮即三位。每个入选服务每轮发送一次请求，完整三方两轮最多六次。程序不自动重试。脚本只在 `send` 时联网，主持人通过其他工具转交时按那些工具的实际行为执行。
+省略两条命令的 `--seats` 时默认选择所有可用座位，首轮即三位。每个入选服务每轮发送一次请求，完整三方两轮最多六次。程序不自动重试。本节的 API 模式在执行 `send` 时实际请求服务。调用 xAI API 不会把问题发给指定的 Grok Bot。
 
 ## 5. 先看出席情况，再互评
 

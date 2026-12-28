@@ -10,12 +10,14 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import sys
 import tempfile
 import time
 
 # Support running the installed script with Python's isolated flag.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import antigravity
 import providers
 
 DEMO_ROOM = ContextVar("demo_room", default=None)
@@ -145,6 +147,7 @@ def first_hash(first, seats):
 
 def review(room, seats=None):
     data = brief(room)
+    require(data not in (greeting("zh"), greeting("en")), "Introductions do not need a review.")
     first = replies(room, data, "first")
     chosen = list(first) if seats is None else seats
     require(len(chosen) == len(set(chosen)) >= 2 and set(chosen) <= set(first),
@@ -174,7 +177,31 @@ def discussion(room, data, phase):
     return points, src["focus"]
 
 
+def greeting(lang):
+    # An exact match keeps a real research brief out of a connection check.
+    zh = lang == "zh"
+    return {"revision": "hello-" + lang, "progress": [], "withdrawn": [],
+            "question": "第一次组会，打个招呼吧！" if zh else "Say hello at our first lab meeting!",
+            "evidence": [{"id": "E1", "text": "初次见面。" if zh else "First introduction."}]}
+
+
+def introduction(lang, seat):
+    ideas = {
+        "claude": ("你会先检查图里的哪一处", "the first thing you check in a figure"),
+        "gemini": ("哪种意外结果会让你好奇", "an unexpected result that would make you curious"),
+        "grok": ("你会怎样帮大家记住一个悬而未决的问题", "how you would keep an open question alive"),
+    }
+    if lang == "zh":
+        return "这是第一次组会。请用中文自然地向大家问好，聊聊" + ideas[seat][0] + "。一两句即可，不要编造姓名或研究经历，也不要使用任何工具。"
+    return ("At our first lab meeting, greet everyone in English and mention " + ideas[seat][1]
+            + ". Use one or two friendly sentences. Do not invent names or past work. Use no tools.")
+
+
 def prompts(room, data, phase):
+    for lang in ("zh", "en"):
+        if data == greeting(lang):
+            require(phase == "first", "Use a new room for the research discussion.")
+            return {seat: introduction(lang, seat) for seat in SEATS}
     points, focus = discussion(room, data, phase)
     result = {}
     for seat in SEATS:
@@ -203,22 +230,29 @@ def receipt(room, data, phase, seat, sent):
     base = directory(room, data, phase)
     obj = read(base / (seat + ".receipt.json"))
     start = read(base / (seat + ".started"))
-    fields(start, "seat source brief_sha256 prompt_sha256 requested")
+    bot = isinstance(start, dict) and start.get("source") == "grok-bot"
+    fields(start, "seat source brief_sha256 prompt_sha256 requested" + (" task_id" if bot else ""))
+    if bot:
+        label(start["requested"])
+        require(seat == "grok" and re.fullmatch("[a-f0-9]{32}", start["task_id"]), "Invalid Bot task.")
     require(isinstance(obj, dict) and all(obj.get(k) == v for k, v in start.items())
             and start["seat"] == seat, "Receipt does not match the original attempt.")
     source = start["source"]
-    require(source in (("demo",) if room == DEMO_ROOM.get() else ("api", "relay")),
+    require(source in (("demo",) if room == DEMO_ROOM.get() else ("api", "relay", "antigravity", "grok-bot")),
             "Receipt belongs to another mode.")
     state = obj.get("state")
     require(state in ("returned", "unconfirmed", "stale", "model_mismatch"), "Invalid receipt state.")
     require(seat in sent and start["prompt_sha256"] == digest(sent[seat])
             and start["brief_sha256"] == digest(data), "Outdated inputs.")
     if state == "returned":
-        require(isinstance(obj.get("model"), str) and MODEL.fullmatch(obj["model"])
-                and (source != "api" or obj["model"] == start["requested"])
-                and isinstance(obj.get("text"), str) and obj["text"].strip()
+        require(isinstance(obj.get("text"), str) and obj["text"].strip()
                 and obj.get("text_sha256") == digest(obj["text"]), "Invalid reply.")
-        clean(obj["model"])
+        if bot:
+            require(obj["model"] is None, "The connector identifies a Bot, not its underlying model.")
+        else:
+            clean(obj["model"])
+            require(MODEL.fullmatch(obj["model"]) and (source not in ("api", "antigravity")
+                    or obj["model"] == start["requested"]), "Invalid reply model.")
     return obj
 
 
@@ -235,7 +269,33 @@ def replies(room, data, phase):
     return results
 
 
-def plan(room, phase, seats=None, api=False):
+def team_target(seat):
+    if seat == "grok":
+        alias = os.environ.get("LAB_GROK_BOT_ALIAS", "").strip()
+        require(ID.fullmatch(alias), "Set LAB_GROK_BOT_ALIAS to an authorized connector alias.")
+        label(alias)
+        return {"route": "grok-bot", "bot": alias}
+    key = "LAB_AGY_" + seat.upper() + "_MODEL"
+    model = os.environ.get(key, "").strip()
+    require(antigravity.valid_model(seat, model), f"Set {key} to an exact ID from agy models.")
+    clean(model)
+    return {"route": "antigravity", "model": model}
+
+
+def doctor():
+    configured = {}
+    for seat in SEATS:
+        try:
+            team_target(seat)
+            configured[seat] = True
+        except ValueError:
+            configured[seat] = False
+    return {"agy_on_path": antigravity.installed(), "configured": configured,
+            "unchecked": ["login", "model availability", "quota", "Grok Bot connector", "delivery"]}
+
+
+def plan(room, phase, seats=None, api=False, team=False):
+    require(not (api and team), "Choose one route per preview.")
     data = brief(room)
     full = prompts(room, data, phase)
     selected = list(full) if seats is None else seats
@@ -243,20 +303,26 @@ def plan(room, phase, seats=None, api=False):
             "Choose available participants once each.")
     requests = {}
     for seat in selected:
-        model = os.environ.get("LAB_" + seat.upper() + "_MODEL", "").strip() if api else "host-relay"
-        require(MODEL.fullmatch(model), f"Set LAB_{seat.upper()}_MODEL to a bare model ID.")
-        clean(model)
+        if team:
+            target = team_target(seat)
+        else:
+            model = os.environ.get("LAB_" + seat.upper() + "_MODEL", "").strip() if api else "host-relay"
+            require(MODEL.fullmatch(model), f"Set LAB_{seat.upper()}_MODEL to a bare model ID.")
+            clean(model)
+            target = {"model": model}
         filter_keys(full[seat])
-        requests[seat] = {"model": model, "prompt": full[seat]}
-    envelope = {"revision": data["revision"], "phase": phase, "mode": "api" if api else "relay",
-                "requests": requests}
+        requests[seat] = {**target, "prompt": full[seat]}
+    mode = "team" if team else "api" if api else "relay"
+    envelope = {"revision": data["revision"], "phase": phase, "mode": mode, "requests": requests}
     return {**envelope, "approval": digest(envelope)}
 
 
 def claim(room, data, phase, seat, request, source):
     dest = directory(room, data, phase)
     meta = {"seat": seat, "source": source, "brief_sha256": digest(data),
-            "prompt_sha256": digest(request["prompt"]), "requested": request["model"]}
+            "prompt_sha256": digest(request["prompt"]), "requested": request.get("bot", request.get("model"))}
+    if source == "grok-bot":
+        meta["task_id"] = secrets.token_hex(16)
     with exclusive(dest.parent):
         require(not (dest.parent / "handover.json").exists(), "Meeting closed. Start a new revision.")
         require(not (dest / (seat + ".receipt.json")).exists(), "Receipt exists. Do not submit twice.")
@@ -276,31 +342,38 @@ def claim(room, data, phase, seat, request, source):
 
 def deliver(room, phase, orig, seat, response=None, source="relay"):
     api = source == "api"
-    require(source in (("demo",) if room == DEMO_ROOM.get() else ("api", "relay")),
+    team = source in ("antigravity", "grok-bot")
+    require(source in (("demo",) if room == DEMO_ROOM.get() else ("api", "relay", "antigravity", "grok-bot")),
             "Incorrect meeting mode.")
     data = brief(room)
     selected = list(orig["requests"])
-    require(plan(room, phase, selected, api) == orig, "Preview changed.")
+    require(plan(room, phase, selected, api, team) == orig, "Preview changed.")
     req = orig["requests"][seat]
     require(data["revision"] == orig["revision"], "Inputs changed. Preview again.")
-    if not api:
+    if team:
+        require(source == req["route"], "Route differs from preview.")
+    if not api and not team:
         clean(response["model"])
         filter_keys(response["text"])
         require(response["text"].strip() and MODEL.fullmatch(response["model"]),
                 "Provide an actual model ID and nonempty reply.")
     meta, path = claim(room, data, phase, seat, req, source)
+    if source == "grok-bot":
+        return {"seat": seat, "state": "pending", "handoff": {
+            "task_id": meta["task_id"], "bot": req["bot"], "prompt": req["prompt"]}}
     try:
-        if api:
-            response = providers.ask(seat, req["prompt"])
+        if api or team:
+            response = (antigravity.ask(seat, req["model"], req["prompt"]) if team
+                        else providers.ask(seat, req["prompt"]))
             filter_keys(response["text"])
             clean(response["model"])
     except (ValueError, RuntimeError, OSError) as exc:
         result = {**meta, "state": "unconfirmed",
                   "reason": str(exc) if isinstance(exc, RuntimeError) else "Check inputs and session state."}
     else:
-        state = "model_mismatch" if api and req["model"] != response["model"] else "returned"
+        state = "model_mismatch" if (api or team) and req["model"] != response["model"] else "returned"
         try:
-            if plan(room, phase, selected, api) != orig or (path.parent.parent / "handover.json").exists():
+            if plan(room, phase, selected, api, team) != orig or (path.parent.parent / "handover.json").exists():
                 state = "stale"
         except (ValueError, OSError, KeyError, TypeError, RecursionError):
             state = "stale"
@@ -311,12 +384,16 @@ def deliver(room, phase, orig, seat, response=None, source="relay"):
     return {"seat": seat, "state": result["state"], "file": path.name}
 
 
-def send(room, phase, seats, approval):
-    snapshot = plan(room, phase, seats, api=True)
-    require(approval == snapshot["approval"], "Review the current API preview before sending.")
+def send(room, phase, seats, approval, team=False):
+    snapshot = plan(room, phase, seats, api=not team, team=team)
+    require(approval == snapshot["approval"], "Review the matching preview before sending.")
     selected = snapshot["requests"]
-    missing = [item for seat in selected for item in providers.missing(seat)]
-    require(not missing, "Configure: " + ", ".join(missing))
+    if team:
+        if any(seat != "grok" for seat in selected):
+            require(antigravity.installed(), "Check agy on PATH before starting.")
+    else:
+        missing = [item for seat in selected for item in providers.missing(seat)]
+        require(not missing, "Configure: " + ", ".join(missing))
     data = brief(room)
     dest = directory(room, data, phase)
     for seat in selected:
@@ -327,9 +404,37 @@ def send(room, phase, seats, approval):
     dest.mkdir(parents=True, exist_ok=True)
     require(directory(room, data, phase) == dest, "Check the result folder.")
     with ThreadPoolExecutor(max_workers=len(selected)) as pool:
-        futures = [pool.submit(deliver, room, phase, snapshot, name, source="api") for name in selected]
+        futures = [pool.submit(deliver, room, phase, snapshot, seat, source=req.get("route", "api"))
+                   for seat, req in selected.items()]
         return [job.result() for job in futures]
 
+
+def record_bot(room, phase, packet, unconfirmed=False):
+    """The host verifies the connector reply. A task ID alone proves no delivery."""
+    fields(packet, "task_id bot" if unconfirmed else "task_id bot text")
+    data = brief(room)
+    dest = directory(room, data, phase)
+    with exclusive(dest.parent):
+        require(not (dest.parent / "handover.json").exists(), "Meeting closed.")
+        meta = read(dest / "grok.started")
+        require(meta["source"] == "grok-bot" and meta["seat"] == "grok"
+                and meta["task_id"] == packet["task_id"]
+                and meta["requested"] == packet["bot"] == team_target("grok")["bot"],
+                "Check the Bot alias, phase and original task ID.")
+        require(brief(room) == data and meta["brief_sha256"] == digest(data)
+                and meta["prompt_sha256"] == digest(prompts(room, data, phase)["grok"]),
+                "The Bot task is for a different brief or review.")
+        path = dest / "grok.receipt.json"
+        require(not path.exists(), "Receipt exists. Do not submit twice.")
+        if unconfirmed:
+            result = {**meta, "state": "unconfirmed"}
+        else:
+            text = packet["text"]
+            require(isinstance(text, str) and text.strip() and "\0" not in text, "Expected a complete reply.")
+            filter_keys(text)
+            result = {**meta, "state": "returned", "model": None, "text": text, "text_sha256": digest(text)}
+        save(path, result)
+    return {"seat": "grok", "state": result["state"], "file": path.name}
 
 
 def record(room, phase, seats, approval, seat, model, text):
@@ -356,7 +461,8 @@ def status(room):
                     obj = receipt(room, data, phase, seat, prompts(room, data, phase))
                     state = obj["state"]
                     if state == "returned":
-                        state += f" ({obj['source']}, {obj['model']})"
+                        model = obj["model"] or "model undisclosed"
+                        state += f" ({obj['source']}, {model})"
                 except (ValueError, OSError, KeyError, TypeError, RecursionError):
                     state = "outdated_or_invalid"
             elif start.exists():
@@ -564,24 +670,34 @@ def main():
     example = sub.add_parser("demo", help="run a fictional offline meeting in a temporary directory")
     example.add_argument("--lang", choices=("zh", "en"), default="zh",
                          help="demo language (default: zh)")
-    for name in ("preview", "record", "send", "status", "review", "close", "revisit"):
+    sub.add_parser("doctor", help="check local team settings without contacting any provider")
+    hello = sub.add_parser("hello", help="prepare a local greeting brief without sending")
+    hello.add_argument("room", type=Path)
+    hello.add_argument("--lang", choices=("zh", "en"), default="zh")
+    for name in ("preview", "record", "send", "convene", "record-bot", "status", "review", "close", "revisit"):
         p = sub.add_parser(name, help={
             "preview": "print exact outbound text and its digest locally",
             "record": "record a host-verified relay reply from UTF-8 stdin",
             "send": "send paid API requests for this preview (requires provider configuration)",
+            "convene": "ask selected agy agents and prepare a host handoff for Grok Bot",
+            "record-bot": "record the host-verified Bot reply from UTF-8 JSON on stdin",
             "status": "show local participant states",
             "review": "create a local cross-review template for verified respondents",
             "close": "save local minutes using decision.json",
             "revisit": "prepare a follow-up draft without new evidence",
         }[name])
         p.add_argument("room", type=Path)
-        if name in ("preview", "record", "send", "review"):
+        if name in ("preview", "record", "send", "convene", "review"):
             p.add_argument("--seats", nargs="+", choices=SEATS)
-        if name in ("preview", "record", "send"):
+        if name in ("preview", "record", "send", "convene", "record-bot"):
             p.add_argument("--cross", action="store_true")
         if name == "preview":
-            p.add_argument("--api", action="store_true", help="preview direct API mode, still offline")
-        if name in ("send", "record"):
+            route = p.add_mutually_exclusive_group()
+            route.add_argument("--team", action="store_true", help="preview agy and host Bot requests locally")
+            route.add_argument("--api", action="store_true", help="preview direct API mode, still offline")
+        if name == "record-bot":
+            p.add_argument("--unconfirmed", action="store_true", help="close a failed Bot attempt")
+        if name in ("send", "record", "convene"):
             p.add_argument("--approve", required=True, help="approval value from the matching preview")
         if name == "record":
             p.add_argument("--seat", choices=SEATS, required=True)
@@ -592,18 +708,27 @@ def main():
     if args.cmd == "demo":
         demo(args.lang)
         return 0
+    if args.cmd == "doctor":
+        print(json.dumps(doctor(), indent=2))
+        return 0
     room = args.room.resolve()
     phase = "cross" if getattr(args, "cross", False) else "first"
     ok = True
-    if args.cmd == "preview":
-        result = plan(room, phase, args.seats, args.api)
+    if args.cmd == "hello":
+        save(room / "brief.json", greeting(args.lang))
+        result = {"draft": "brief.json", "sent": False}
+    elif args.cmd == "preview":
+        result = plan(room, phase, args.seats, args.api, args.team)
+    elif args.cmd == "record-bot":
+        packet = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"), object_pairs_hook=unique)
+        result = record_bot(room, phase, packet, args.unconfirmed)
     elif args.cmd == "record":
         result = record(room, phase, args.seats, args.approve, args.seat, args.model,
                         sys.stdin.buffer.read().decode("utf-8-sig"))
         ok = result["state"] == "returned"
-    elif args.cmd == "send":
-        result = send(room, phase, args.seats, args.approve)
-        ok = all(item["state"] == "returned" for item in result)
+    elif args.cmd in ("send", "convene"):
+        result = send(room, phase, args.seats, args.approve, team=args.cmd == "convene")
+        ok = all(item["state"] in ("returned", "pending") for item in result)
     elif args.cmd == "review":
         result = review(room, args.seats)
     elif args.cmd == "close":

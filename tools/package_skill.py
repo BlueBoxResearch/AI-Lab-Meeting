@@ -7,7 +7,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "lab-meeting"
-FILES = ("SKILL.md", "agents/openai.yaml", "scripts/meeting.py", "scripts/providers.py")
+FILES = ("SKILL.md", "agents/openai.yaml", "scripts/meeting.py", "scripts/providers.py",
+         "scripts/antigravity.py")
 
 
 def build(destination: Path) -> Path:
