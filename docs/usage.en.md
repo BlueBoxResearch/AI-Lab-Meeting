@@ -15,6 +15,12 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview examples/paper-p
 
 The demo uses fictional replies to go through independent review, cross-review, minutes and a follow-up draft. It removes its temporary folder on exit. The preview returns three prompts and an `approval` value. Neither command contacts reviewers.
 
+**Six-run challenge.** Open [assets/light-or-heat.html](../skills/lab-meeting/assets/light-or-heat.html) from the installed skill in a browser. Design an experiment before seeing the edited cross-review. The page calls no models. Save its `brief.json` in a fresh private folder to run your own discussion without leaking the answers. The repository includes [case notes](../examples/light-or-heat/README.en.md) and this offline preview.
+
+```bash
+python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview examples/light-or-heat/en --seats claude grok
+```
+
 With the standalone skill archive, run `python -B -X utf8 scripts/meeting.py demo --lang en` inside the extracted `lab-meeting/` folder. The separate example files come with the source tree. For other commands below, shorten the path to `scripts/meeting.py` if working inside the skill folder.
 
 ## 2. Install in Codex

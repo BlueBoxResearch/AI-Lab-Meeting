@@ -18,6 +18,8 @@ brief.json
 brief.next.json
 !examples/paper-planes/brief.json
 !examples/paper-planes-en/brief.json
+!examples/light-or-heat/zh/brief.json
+!examples/light-or-heat/en/brief.json
 review.json
 decision.json
 minutes.md

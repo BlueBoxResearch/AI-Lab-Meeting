@@ -1,0 +1,24 @@
+{
+  "revision": "light-01",
+  "question": "The current doubled under a lamp. Could warming alone explain the increase? Allocate six runs, state what you would compare, name an outcome that would change your mind and explain when the test would be inconclusive.",
+  "progress": [
+    "A fictional design challenge. All readings are synthetic. The pilot used one device."
+  ],
+  "withdrawn": [
+    "A twofold increase proves a nonthermal photoresponse."
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "text": "At fixed bias the dark current was 10.0 nA at 25.0 °C. After 60 s under a lamp the current was 20.0 nA and a nearby surface probe read 30.0 °C. There was no isothermal control. The stated current repeatability of about ±0.2 nA has no specified statistical meaning and does not measure variation between devices."
+    },
+    {
+      "id": "E2",
+      "text": "Three fresh devices, at most two runs per device, no extra runs. Allow temperature and current to recover before each run. Record a fresh dark baseline at 25 °C, apply one condition for 60 s and read only the final current. Log surface temperature throughout."
+    },
+    {
+      "id": "E3",
+      "text": "Choose from normal illumination, external heating in the dark, illumination with cooling to 25 °C, and darkness at 25 °C. A heater can follow a preset or recorded surface temperature trace within about ±0.2 °C. Order may vary. Internal temperatures are unknown. Keep lamp intensity and bias fixed."
+    }
+  ]
+}

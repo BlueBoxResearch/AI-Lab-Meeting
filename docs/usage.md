@@ -18,6 +18,12 @@ python -B -X utf8 skills/lab-meeting/scripts/meeting.py demo --lang zh
 python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview examples/paper-planes
 ```
 
+**六次测量挑战**　用浏览器打开技能包里的 [assets/light-or-heat.html](../skills/lab-meeting/assets/light-or-heat.html)，先安排实验，再看两位成员的互评摘编。网页不调用模型。下载题面的 `brief.json` 到新的私有目录，可以在不透露答案的情况下再开一场。源码仓库还提供[案例说明](../examples/light-or-heat/README.md)和以下离线预览命令。
+
+```bash
+python -B -X utf8 skills/lab-meeting/scripts/meeting.py preview examples/light-or-heat/zh --seats claude grok
+```
+
 ## 2. 安装到 Codex
 
 把 [lab-meeting](../skills/lab-meeting) **整个文件夹**复制到下列目录之一，保留 `SKILL.md` 与 `scripts/` 的相对位置。只需安装一份。遇到已有同名技能时先比较两份内容，保留自己的版本。

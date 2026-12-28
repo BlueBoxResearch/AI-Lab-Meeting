@@ -13,6 +13,7 @@ You are the working agent and the chair. Keep the user in this conversation. Bri
 - **Resume** — For “继续上次组会” or “resume the last lab meeting”, locate the prior decision in this project and follow the reopening steps below.
 - **Local only** — For “预演”, “dry run” or “show me the prompts”, prepare the brief and preview locally. Stop before contacting any provider. Label any illustrative comments as fictional.
 - **No meeting** — A negation, quoted trigger, question about the skill or request to prepare slides or meeting materials alone never authorizes contacting reviewers. Do the requested work locally.
+- **Six-run challenge / 六次测量挑战** — For “light or heat?” or “是光还是热？” in the context of the bundled challenge, offer [the bilingual offline exercise](assets/light-or-heat.html). Let the user plan their six runs before revealing the reviewers. The data are synthetic and the two reviewer positions are edited summaries of an earlier discussion. Never count these as new replies. For a fresh meeting, use the exported `brief.json` in a new room and keep the choices and replay out of the prompts.
 
 Use an existing, applicable sharing authorization. If its scope is unclear, prepare the shareable draft locally and ask about the specific missing permission before sending it. Direct, potentially paid API access requires explicit opt-in even when keys are available.
 

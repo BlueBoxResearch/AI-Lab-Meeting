@@ -12,11 +12,26 @@ You and Codex just finished checking the raw data. You want Gemini’s opinion, 
 
 When the meeting ends, say “Let’s redraw the figure the way we discussed.” The same Codex can get to work in the same project.
 
-## Our first meeting started with a hello
+## Six runs. Which controls would you choose?
+
+[![Lab challenge 01. Under a lamp the current rises from 10 to 20 nA as the surface warms by 5 °C. Download the six-run challenge.](docs/images/light-or-heat.en.png)](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/download/v0.3.0/light-or-heat.html)
+
+**[Download the offline challenge](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/download/v0.3.0/light-or-heat.html)** · [Read the case and discussion](examples/light-or-heat/README.en.md) · [View the source](skills/lab-meeting/assets/light-or-heat.html)
+
+Open the downloaded file in a browser. Give each of three devices two runs, compare predictions, then choose between two anonymous proposals.
+
+> Both reviewers wanted to heat one device in the dark first. Codex asked a question. **How would you know its heating curve before turning on the lamp?**
+
+The readings are synthetic. The two reviewers independently proposed experiments, challenged each other and one changed their plan. The bilingual exercise replays edited summaries offline. Save `brief.json` to give your own reviewers the question without the answers.
+
+<details>
+<summary>Our first meeting started with a hello</summary>
 
 ![An English rendering of the first meeting. Claude checks figures, Gemini investigates anomalies, Grok Bot captures open questions, and Codex tests the ideas.](docs/images/first-meeting.en.png)
 
 *Translated and redrawn from our first conversation with personal details removed. The model names reflect the accounts available at the time. Your lineup may differ.*
+
+</details>
 
 ## Invite your own agents
 

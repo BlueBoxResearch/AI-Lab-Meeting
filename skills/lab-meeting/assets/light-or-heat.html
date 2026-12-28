@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Light or heat? · AI Lab Meeting</title>
+<style>
+:root{--ink:#132442;--blue:#123fc7;--paper:#faf7ef;--line:#cbd2df;--grey:#4c5c72;--light:#eaf0ff;--sun:#ffbd62;--good:#11604b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(92%,980px);margin:auto;padding:20px 0 32px}
+header,footer,.bar,.brand,.row,.tools,.facts,.labels,.chips{display:flex;align-items:center;gap:12px}
+header,footer,.bar,.facts,.labels{justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:13px;border-bottom:2px solid var(--ink)}
+.brand{gap:8px;font-size:19px;font-weight:800;letter-spacing:-.035em}
+.brand svg{width:38px;height:38px}
+button,select{font:inherit;background:#fff;color:var(--ink);border:1px solid #a9b7ce;cursor:pointer;padding:9px 14px;min-height:46px;border-radius:8px;touch-action:manipulation}
+button{font-weight:650}
+button:hover,select:hover{border-color:var(--blue)}
+button[aria-pressed=true],button.primary{color:white;background:var(--blue);border-color:var(--blue)}
+button.primary:hover{background:#0e309d}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e16a10;outline-offset:3px}
+[hidden]{display:none!important}
+[tabindex="-1"]{outline:none;scroll-margin:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,4.15vw,48px);letter-spacing:-.045em;line-height:1.15;text-wrap:balance;margin:10px 0 13px}
+h1 span,b.blue,h2 span,summary,.count{color:var(--blue)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.25;letter-spacing:-.025em;margin:24px 0 10px}
+h2 span{font:700 .8em Arial;letter-spacing:0;margin-right:10px}
+h3{font-size:18px;line-height:1.35}
+p{max-width:82ch}
+.eyebrow{margin-top:22px;letter-spacing:.09em;font-weight:750;color:var(--blue);font-size:13px}
+.small,.explain,footer,details{font-size:14px;color:var(--grey)}
+#language{min-height:38px;padding:6px 13px;font-size:14px}
+.lead{font-size:17px}
+.hero{background:#143fc7;color:white;border-radius:16px;margin:18px 0 10px;padding:18px 26px}
+.labels{font-size:14px}
+.badge{display:inline-block;background:#ffe2a1;color:#4b2c0d;font-weight:700;padding:2px 9px;border-radius:5px;font-size:13px}
+.facts{flex-wrap:nowrap;gap:24px;padding:11px 0 5px}
+.facts>div:last-child{text-align:right}
+.meter{display:block;font:700 clamp(32px,5vw,54px)/1.15 Arial;letter-spacing:-.045em;white-space:nowrap}
+.meter small{font-size:.52em;letter-spacing:0}
+.beam{flex:1;text-align:center;color:#fff1d6;white-space:nowrap;font-size:14px;font-weight:650}
+.beam i{display:block;height:2px;margin-top:7px;background:#fcd08b;position:relative}
+.beam i:after{content:"";position:absolute;right:0;top:-5px;border:solid #fcd08b;border-width:2px 2px 0 0;transform:rotate(45deg);width:10px;height:10px}
+summary{font-weight:650;cursor:pointer;padding:6px 0}
+details p{margin:5px 0 10px}
+.tools{margin:14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tools button{font-size:15px;padding:9px 7px;line-height:1.32}
+.grid{border:1px solid #8291a9;background:#fff;border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:80px minmax(0,1fr) 44px minmax(0,1fr) 165px;padding:9px 14px;gap:10px}
+.row+.row{border-top:1px solid #dde1ea}
+.names{background:#e9eef7;font-size:14px;font-weight:700;padding:7px 14px}
+.names span:last-child,.tag{text-align:center}
+select{width:100%;min-width:0;max-width:100%;font-size:15px;padding:7px}
+.switch{border:0;background:var(--light);font-size:23px;color:var(--blue);padding:0}
+.tag{color:#884509;font-size:14px;font-weight:650;line-height:1.3}
+.direct{color:var(--good)}
+.bar{margin-top:14px}
+.bar>div{flex:1 1 300px}
+.count{font-size:17px;font-weight:720}
+#answer{border-top:2px solid var(--ink);margin:27px 0;padding-top:1px}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{border:1px solid var(--line);background:white;border-radius:12px;padding:15px}
+article p{margin:6px 0;font-size:15px}
+.stack{display:flex;overflow:hidden;border-radius:6px;margin:13px 0 0}
+.stack b{flex:1;padding:7px 4px;color:white;background:var(--blue);text-align:center;font-size:14px}
+.stack b:first-child{background:var(--sun);color:#472600}
+.panel{margin:16px 0;padding:15px 18px;background:var(--light);border-left:4px solid var(--blue);border-radius:0 10px 10px 0}
+.panel p+p{margin-top:10px}
+.scores{border-top:1px solid var(--line);padding-top:8px;margin-top:10px;font-size:14px}
+.scores strong{display:block;font:700 21px Arial;color:var(--blue);margin:5px 0}
+.vote article{display:flex;flex-direction:column;gap:6px}
+.vote button{margin-top:auto}
+.chips{margin:21px 0;flex-wrap:wrap}
+.chips button{font-size:14px}
+footer{margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:760px){
+ .row{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);padding:9px 10px;gap:6px}
+ .names{display:none}.row b{grid-area:1/1}.row .tag{grid-area:1/2/2/4;text-align:right;font-size:13px}
+ .row label{min-width:0}.row label:before{content:attr(data-run);display:block;font-size:12px;color:var(--grey)}
+ .switch{align-self:end}select{font-size:14px;padding:5px 1px}
+ .two,.three{grid-template-columns:1fr}.facts{gap:10px}.hero{padding:14px}
+ .labels,.facts,.beam{font-size:13px}.lead{font-size:16px}.brand{font-size:17px}
+ .tools{gap:6px}.tools button{font-size:14px;padding:7px 3px}
+ .bar>button{width:100%}.bar{gap:9px}
+ .bar>div{flex-basis:100%}.panel{padding:13px}
+}
+@media(max-width:440px){
+ .hero{padding:12px}.labels{gap:6px}.meter{font-size:27px}
+ .facts{gap:6px;font-size:12px}.beam{font-size:12px}
+ .tag{overflow-wrap:anywhere}.badge{font-size:12px}
+ header{gap:4px}.brand{gap:4px;font-size:16px}.brand svg{width:30px}
+ .tools{grid-template-columns:1fr 1fr}.tools button:last-child{grid-column:1 / 3}
+}
+@media print{
+ body{background:white;font-size:11pt}main{width:100%;padding:0}
+ button,.chips,.tools{display:none}article,.panel,.grid,.hero{break-inside:avoid}
+ .hero{color:var(--ink);background:white;border:1px solid}.beam{color:var(--ink)}
+ .grid .row>label:nth-child(4){grid-column:4}.row>.tag{grid-column:5}
+ .row{grid-template-columns:70px 1fr 10px 1fr 145px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M23 26V17Q23 12 29 12H43Q49 12 49 17V26" fill="none" stroke="#ff762c" stroke-width="5"/><rect x="5" y="21" width="62" height="39" rx="10" fill="#123fce"/><path d="M5 35H67" stroke="#fffaf0" stroke-width="3"/><path d="M18 30v10M54 30v10" stroke="#ff8313" stroke-width="7" stroke-linecap="round"/><path d="M28 43v3M44 43v3M32 50q4 5 8 0" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>AI Lab Meeting</div>
+  <button id="language">简体中文</button>
+</header>
+<noscript>请启用 JavaScript 来安排实验。 Enable JavaScript to plan the experiment.</noscript>
+<div id="lab"></div>
+</main>
+<script id="briefs" type="application/json">
+{
+  "zh": {
+    "revision": "light-01",
+    "question": "开灯后电流翻倍，升温能否解释全部增量？请分配仅有的六次测量，说明如何比较、什么结果会让你改判，以及什么情况下仍不能判断。",
+    "progress": [
+      "虚构实验设计题。所有读数均为合成，先导只测过一片器件。"
+    ],
+    "withdrawn": [
+      "电流翻倍就证明存在非热光响应。"
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "固定偏压。暗态 25.0 °C 时电流为 10.0 nA。照灯 60 s 后为 20.0 nA，器件旁的表面探头同时升至 30.0 °C。没有等温对照。仪器电流重复性约 ±0.2 nA，含义未进一步说明，不代表器件间变异。"
+      },
+      {
+        "id": "E2",
+        "text": "有三片新器件，每片最多两次测量，不得追加。每次先等温度和电流恢复，在 25 °C 暗态记录本次基线，再施加一个条件 60 s。只读末值电流，全程记录表面温度。"
+      },
+      {
+        "id": "E3",
+        "text": "可选普通照灯、关灯并外部加热、照灯同时制冷至 25 °C、全暗恒温 25 °C。暗加热可预设或回放照灯的表面温度曲线，控温误差约 ±0.2 °C。可换序，内部温度未知，照灯强度和偏压固定。"
+      }
+    ]
+  },
+  "en": {
+    "revision": "light-01",
+    "question": "The current doubled under a lamp. Could warming alone explain the increase? Allocate six runs, state what you would compare, name an outcome that would change your mind and explain when the test would be inconclusive.",
+    "progress": [
+      "A fictional design challenge. All readings are synthetic. The pilot used one device."
+    ],
+    "withdrawn": [
+      "A twofold increase proves a nonthermal photoresponse."
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "text": "At fixed bias the dark current was 10.0 nA at 25.0 °C. After 60 s under a lamp the current was 20.0 nA and a nearby surface probe read 30.0 °C. There was no isothermal control. The stated current repeatability of about ±0.2 nA has no specified statistical meaning and does not measure variation between devices."
+      },
+      {
+        "id": "E2",
+        "text": "Three fresh devices, at most two runs per device, no extra runs. Allow temperature and current to recover before each run. Record a fresh dark baseline at 25 °C, apply one condition for 60 s and read only the final current. Log surface temperature throughout."
+      },
+      {
+        "id": "E3",
+        "text": "Choose from normal illumination, external heating in the dark, illumination with cooling to 25 °C, and darkness at 25 °C. A heater can follow a preset or recorded surface temperature trace within about ±0.2 °C. Order may vary. Internal temperatures are unknown. Keep lamp intensity and bias fixed."
+      }
+    ]
+  }
+}
+</script>
+<script>
+'use strict';
+// The example, simulation and edited discussion all run in this file.
+const briefs = JSON.parse(document.getElementById('briefs').textContent);
+const $ = id => document.getElementById(id);
+let lang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+let pairs = [[0,0],[0,0],[0,0]], revealed = false, vote = '';
+const tr = (zh, en) => lang === 'zh' ? zh : en;
+const samples = ['1', '2', '3'];
+const presets = [[[0,1],[1,0],[0,1]], [[2,3],[3,2],[2,3]], [[0,0],[0,0],[0,0]]];
+const lit = [true,false,true,false], warm = [true,true,false,false];
+const names = () => tr(['照灯','暗加热','恒温光','恒温暗'], ['Lamp','Dark heat','Light 25 °C','Dark 25 °C']);
+const unit = i => tr('器件 ', 'Device ') + samples[i];
+const run = j => tr('第 '+(j+1)+' 次', 'Run '+(j+1));
+const signed = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x);
+const direct = (a,b) => warm[a] === warm[b] && lit[a] !== lit[b];
+const prediction = (c,model) => model === 0 ? 10*warm[c] : 5*warm[c] + 5*lit[c];
+function contrast(a,b,model) {
+  const sign = direct(a,b) && lit[a] ? 1 : -1;
+  return sign * (prediction(a,model) - prediction(b,model)) || 0;
+}
+function pick(i,j) {
+  return '<label data-run="'+run(j)+'"><select id="s'+i+j+'" aria-label="'+unit(i)+' · '+run(j)+'">'+
+    names().map((s,v) => '<option value="'+v+'"'+(pairs[i][j]===v?' selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+}
+function row(i) {
+  return '<div class="row"><b>'+unit(i)+'</b>'+pick(i,0)+
+    '<button class="switch" aria-label="'+tr('交换测量顺序','Swap runs')+' · '+unit(i)+'" data-swap="'+i+'">⇄</button>'+
+    pick(i,1)+'<div id="tag'+i+'" class="tag"></div></div>';
+}
+
+
+function render(){
+  document.documentElement.lang = tr('zh-CN','en');
+  document.title = tr('六次测量挑战 · 开组会！','Six runs · AI Lab Meeting');
+  $('language').textContent = tr('English','简体中文');
+  $('language').lang = tr('en','zh-CN');
+  const hero = tr('开灯后电流翻倍，','The current doubled. ');
+  $('lab').innerHTML=`
+    <div class="eyebrow">${tr('同题组会　/　挑战 01','LAB CHALLENGE　/　01')}</div>
+    <h1>${hero}<span>${tr('是光还是热？','Light or heat?')}</span></h1>
+    <p class="lead">${tr('先导只测过一片器件。现在给你三片新器件，每片只能测两次。怎样检验升温能否解释全部电流增量？','One pilot device. Three new devices. Two runs each. Can warming alone explain the rise in current?')}</p>
+    <div class="hero">
+      <div class="labels"><span>${tr('同一器件 · 固定偏压','Same device · Fixed bias')}</span><span class="badge">${tr('虚构题目 · 合成读数','Synthetic pilot data')}</span></div>
+      <div class="facts">
+        <div>${tr('暗态','Dark')} · 25.0 °C<b class="meter">10.0 <small>nA</small></b></div>
+        <div class="beam">${tr('照灯 60 秒','Lamp · 60 s')}<i></i></div>
+        <div>${tr('照灯','Light')} · 30.0 °C<b class="meter">20.0 <small>nA</small></b></div>
+      </div>
+    </div>
+    <details id="rules"><summary>${tr('看完整题面与仪器限制','Read the brief and instrument limits')}</summary>
+      ${briefs[lang].evidence.map(x=>`<p><b>${x.id}</b>　${x.text}</p>`).join('')}
+    </details>
+    <section id="design" tabindex="-1">
+      <h2><span>01</span>${tr('你会怎么分这六次？','Spend your six runs')}</h2>
+      <p class="explain">${tr('选择一种排法或逐项修改。每行是一片器件，点 ⇄ 换序。每次先恢复 25 °C 暗态并记录新基线。','Choose a preset or change any run. Use ⇄ to swap the order. Start each run with a fresh dark baseline at 25 °C after recovery.')}</p>
+      <div class="tools">${tr(['照灯和暗加热','恒温光和恒温暗','只重复照灯'],['Lamp vs dark heat','Light vs dark at 25 °C','Repeat lamp only']).map((s,i)=>`<button data-p="${i}">${s}</button>`).join('')}</div>
+      <div class="grid">
+        <div class="row names"><span>${tr('器件','Device')}</span><span>${run(0)}</span><span></span><span>${run(1)}</span><span>${tr('配对检查','Pair check')}</span></div>
+        ${samples.map((_,i)=>row(i)).join('')}
+      </div>
+      <div class="bar">
+        <div aria-live="polite"><div id="count" class="count"></div><div class="small" id="hint"></div></div>
+        <button class="primary" id="show" aria-controls="answer" aria-expanded="false">${tr('看两种假设的预测','Compare predictions')}</button>
+      </div>
+    </section>
+    <section id="answer" tabindex="-1" hidden>
+      <h2><span>02</span>${tr('两种解释都能得到 20 nA','Both explanations fit 20 nA')}</h2>
+      <p>${tr('以下是两种人为设定的线性模型。假设三片器件的响应规律相同，表面和内部同温，忽略噪声、漂移及残留。照灯和暗加热都到 30 °C，两个恒温条件都保持在 25 °C。','These two toy models assume identical responses across devices, uniform temperature and no noise, drift or carryover. The lamp and dark heater both reach 30 °C. The two temperature-controlled runs stay at 25 °C.')}</p>
+      <div class="two">
+        <article><h3>${tr('甲 · 只靠升温','I · Warming alone')}</h3><p>${tr('每升高 1 °C 增加 2 nA，照灯没有额外贡献。','Each degree adds 2 nA. Light adds nothing directly.')}</p>
+          <div class="stack"><b>${tr('热','Heat')} +10 nA</b></div></article>
+        <article><h3>${tr('乙 · 光热各半','II · Half heat, half light')}</h3><p>${tr('每升高 1 °C 增加 1 nA，照灯另加 5 nA。','Each degree adds 1 nA. Light adds another 5 nA.')}</p>
+          <div class="stack"><b>${tr('热','Heat')} +5 nA</b><b>${tr('光','Light')} +5 nA</b></div></article>
+      </div>
+      <h2><span>03</span>${tr('你的方案能区分它们吗？','Can your plan tell them apart?')}</h2>
+      <p class="explain">${tr('显示的是模拟增量 ΔI，即末值减本次基线。直接明暗配对取光减暗，其他排列取第二次减第一次。','Each simulated ΔI is the final current minus that run’s baseline. Matched pairs use light minus dark. Other pairs use run 2 minus run 1.')}</p>
+      <div class="three" id="results"></div>
+      <div id="decision" class="panel"></div>
+      <details id="limits"><summary>${tr('预测不同就能证明存在光响应吗？','Do different predictions prove a light effect?')}</summary>
+        <p>${tr('两种假设的热响应斜率也不同。只改变温度也能区分这两个模型，却没有在同一温度下直接比较明和暗。恒温光与恒温暗只回答 25 °C 下的问题，不能自动推到 30 °C。','The models also have different thermal slopes. Changing temperature alone can separate these two predictions without testing light against dark at the same temperature. A result at 25 °C need not hold at 30 °C.')}</p>
+        <p>${tr('表面同温不保证内部同温。即使照灯增量更高，也应先排查热分布、漂移和先后顺序。差值很小只说明观察与热解释相容，不能排除光的作用。','Matching the surface does not match the interior. Even if the lamp produces a larger increase, check temperature gradients, drift and order effects. A small difference is compatible with heating and cannot rule out a light effect.')}</p>
+      </details>
+      <h2><span>04</span>${tr('换你主持，听谁的？','You chair the meeting. Which plan wins you over?')}</h2>
+      <span class="badge">${tr('两位实际参与者 · 发言摘编','Two real reviewers · Edited summaries')}</span>
+      <p style="margin-top:10px">${tr('两位起初都建议留一片先暗加热，再照灯。Codex 追问，没照过灯，怎么知道该按哪条温度曲线加热？他们分歧了。','Both reviewers originally wanted one device heated in the dark first. Codex asked how they could know its temperature trace before turning on the lamp. The reviewers then disagreed.')}</p>
+      <div class="two vote">
+        <article><h3>${tr('A　每片都先照灯','A　Lamp first on all three')}</h3><p>${tr('先记录每片自己的升温过程，待恢复后再用暗加热回放。','Record each device’s own temperature trace, let it recover, then replay that trace in the dark.')}</p>
+        <button data-vote="A" aria-controls="replay">${tr('选 A，优先匹配温度','A · Prioritize matching')}</button></article>
+        <article><h3>${tr('B　保留一片先加热','B　Heat one device first')}</h3><p>${tr('先预设一条从 25 到 30 °C 的曲线，等这片照完灯再比较升温过程。','Set a target from 25 to 30 °C, then compare the two traces after the lamp run on that device.')}</p>
+        <button data-vote="B" aria-controls="replay">${tr('选 B，检查顺序影响','B · Check the order')}</button></article>
+      </div>
+      <div id="replay" class="panel" tabindex="-1" hidden>
+        <h3 id="choice"></h3>
+        <p id="tradeoff"></p>
+        <p><b>${tr('Codex 的方案','The chair’s plan')}</b>　${tr('先记录第一片照灯时的温度，拿它给第二片预设暗加热。第二片照灯后，逐时比较这片自己的两条实测曲线。若没对上，只作参考，不补第七次。第三片照灯后再暗加热。','Use the lamp trace from device 1 to program the heater for device 2. After its lamp run, compare both measured traces on device 2. If they disagree, set that pair aside without adding a seventh run. On device 3, run the lamp first.')}</p>
+        <p>${tr('一片反序能提示问题。差值变号也可能来自器件差异或噪声。','One reversed pair can flag a problem. A change of sign could also reflect device variation or noise.')}</p>
+        <details><summary>${tr('0.4 nA 和 1 nA，哪个算足够接近？','What counts as close enough, 0.4 nA or 1 nA?')}</summary>
+          <p>${tr('首轮 Grok Bot 建议约 ±0.4 nA，Claude 给出 1 nA。互评时 Claude 提醒，每个增量都要扣一次基线，两个增量相减涉及四个读数。','Grok Bot initially suggested about ±0.4 nA. Claude suggested 1 nA, then pointed out that subtracting two baseline-corrected changes involves four readings.')}</p>
+          <p>${tr('假如每次读数的标准差都是 0.2 nA 且误差独立，差值的标准差才是 √4 × 0.2 = 0.4 nA。题面未给这两个前提。两条门槛都缺少依据，还要另定值得关注的最小效应，并评估温度失配。','If each reading has a standard deviation of 0.2 nA and errors are independent, the difference has a standard deviation of √4 × 0.2 = 0.4 nA. Both assumptions are unstated. Neither proposed margin follows from the brief. Define the smallest effect that matters and account for imperfect temperature matching.')}</p>
+        </details>
+      </div>
+      <div class="chips"><button id="retry" class="primary">${tr('换个方案','Revise the plan')}</button><button id="print">${tr('打印推演','Print the exercise')}</button></div>
+    </section>
+    <div class="chips">
+      <button id="export">${tr('下载本题 brief.json','Save brief.json')}</button>
+      <span class="small">${tr('只含题面和证据，可用来主持自己的组会。','Only the case and evidence, ready for your own meeting.')}</span>
+    </div>
+    <footer><span>${tr('同题组会 · 01','AI Lab Meeting · 01')}</span><span>${tr('离线运行 · 不发送或保存你的选择','Offline · Your choices stay in this tab')}</span></footer>`;
+  update();
+  if(revealed) showResults(false);
+  if(vote) revealVote(vote,false);
+}
+
+function update() {
+  let same=0, hot=0;
+  pairs.forEach(([a,b],i)=>{
+    const pair=direct(a,b);
+    const tag=$('tag'+i);
+    if(pair){same++; if(warm[a]) hot++;}
+    tag.classList.toggle('direct',pair);
+    tag.textContent=pair?tr('同表温目标','Matched target'):
+      a===b?tr('重复同一条件','Repeat'):
+      lit[a]===lit[b]?tr('只变温度','Heat changes'):tr('光和热都变','Both change');
+    [a,b].forEach((v,j)=>{$('s'+i+j).value=String(v);});
+  });
+  document.querySelectorAll('[data-p]').forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(JSON.stringify(pairs)===JSON.stringify(presets[i])));
+  });
+  $('count').textContent=tr('同片、同表温目标的明暗对照','Paired light and dark at a common target')+'  '+same+' / 3';
+  $('hint').textContent = !same?tr('没有同表温目标的明暗对照。','No pair holds the temperature target fixed while changing the light.'):
+    hot&&hot<same?tr('升温和恒温回答的问题不同，需要分开看。','Keep warmed and 25 °C comparisons separate.'):
+    same<3?tr('只有部分器件能这样配对。','Only some devices have this direct comparison.'):
+    pairs.every(x=>x[0]===pairs[0][0])?tr('顺序完全一致，可能混入时间漂移。','Identical order can hide drift.'):
+    tr('包含两种先后顺序。还要核对实际温度曲线。','Both orders are present. Check the actual temperature traces too.');
+}
+
+function showResults(move) {
+  revealed=true;
+  $('answer').hidden=false;
+  $('show').setAttribute('aria-expanded','true');
+  $('show').textContent=tr('查看下方结果','Go to results');
+  let separated=0, matched=0;
+  $('results').innerHTML=pairs.map(([a,b],i)=>{
+    const paired=direct(a,b);
+    if(paired) matched++;
+    if(contrast(a,b,0)!==contrast(a,b,1)) separated++;
+    return `<article class="result">
+      <h3>${unit(i)}</h3>
+      <p>${names()[a]} → ${names()[b]}</p>
+      <div class="small">${paired?tr('光减暗','Light − dark'):tr('第二次减第一次','Run 2 − run 1')}</div>
+      ${[0,1].map(m=>`<div class="scores">${tr(['甲','乙'],['I','II'])[m]}　${signed(prediction(a,m))} → ${signed(prediction(b,m))} nA
+      <strong>${tr('差值','Gap')} ${signed(contrast(a,b,m))} nA</strong></div>`).join('')}
+    </article>`;
+  }).join('');
+  const message= !separated?
+    tr('两种解释给出的片内差值都一样。试试把一次照灯换成关灯加热。','Both models predict the same within-device differences. Try replacing a lamp run with heating in the dark.'):
+    !matched?tr('预测能分开，但还没有相同表温目标下的直接明暗对照。','The predictions differ, but there is no direct light–dark comparison at a common temperature target.'):
+    tr('同片对照时要核对完整的温度曲线。末温相同，升温过程可能完全不同。','Check the entire temperature trace for each matched pair. Equal endpoints can hide different heating histories.');
+  $('decision').textContent=tr('两种假设预测的片内差值不同的器件数','Devices with different predicted gaps')+'  '+separated+' / 3. '+message;
+  if(move) focusPanel('answer');
+}
+
+function revealVote(value,move) {
+  vote=value;
+  document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.vote===value)));
+  $('choice').textContent=tr('你选了 ','Your pick · ')+(value==='A'?'A · Grok Bot':'B · Claude');
+  $('tradeoff').textContent=value==='A'?
+    tr('每片都有自己的目标曲线，但加热永远排在后面，时间漂移也会进入差值。Claude 保留了反序检查。','Grok Bot switched to using each device’s own trace. With the heater always second, drift can affect the difference. Claude kept a reversed pair.'):
+    tr('可以观察换序后差值是否变号。先导只给两个温度点，预设曲线若不合适，可能少一对可用数据。Grok Bot 改成了三片都先照灯。','Reversing one pair can reveal a sign change. Two pilot endpoints leave the trace unknown. A poor prediction can cost you a pair. Grok Bot switched to lamp first on all three.');
+  $('replay').hidden=false;
+  if(move) focusPanel('replay');
+}
+function focusPanel(id) {
+  $(id).focus({preventScroll:true});
+  $(id).scrollIntoView({block:'start'});
+}
+function revise() {
+  revealed=false;
+  vote='';
+  $('answer').hidden=true;
+  $('replay').hidden=true;
+  $('show').setAttribute('aria-expanded','false');
+  $('show').textContent=tr('看两种假设的预测','Compare predictions');
+  document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('#answer details').forEach(d=>d.open=false);
+  update();
+}
+function exportBrief() {
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(briefs[lang], null, 2)+'\n'],{type:'application/json'}));
+  link.download='brief.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+$('language').onclick=()=>{
+  const opened=Array.from(document.querySelectorAll('details[open]')).map(d=>d.id).filter(Boolean);
+  lang=tr('en','zh');
+  render();
+  opened.forEach(id=>{$(id).open=true;});
+};
+$('lab').addEventListener('change',e=>{
+  if(!e.target.matches('select'))return;
+  pairs=samples.map((_,i)=>[0,1].map(j=>Number($('s'+i+j).value)));
+  revise();
+});
+$('lab').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if('p' in b.dataset){pairs=presets[Number(b.dataset.p)].map(p=>p.slice());revise();}
+  if('swap' in b.dataset){pairs[Number(b.dataset.swap)].reverse();revise();}
+  if('vote' in b.dataset)revealVote(b.dataset.vote,true);
+  if(b.id==='show')showResults(true);
+  if(b.id==='retry'){revise();focusPanel('design');}
+  if(b.id==='print')window.print();
+  if(b.id==='export')exportBrief();
+});
+render();
+</script>
+</body>
+</html>

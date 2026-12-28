@@ -12,11 +12,26 @@
 
 散会后，你可以接着说「那就按刚才的方案，把图重画一遍」。还是原来那个 Codex，接着用原来的项目做验证。
 
-## 第一次组会，我们先打了个招呼
+## 只剩六次测量，你会怎么排？
+
+[![同题组会 01。开灯后电流从 10 nA 升到 20 nA，表面温度也升了 5 °C。下载六次测量挑战。](docs/images/light-or-heat.zh.png)](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/download/v0.3.0/light-or-heat.html)
+
+**[下载离线挑战](https://github.com/BlueBoxResearch/AI-Lab-Meeting/releases/download/v0.3.0/light-or-heat.html)**　·　[先读题面和讨论](examples/light-or-heat/README.md)　·　[查看网页源码](skills/lab-meeting/assets/light-or-heat.html)
+
+下载后用浏览器打开，选好三片器件各做哪两次实验，再看看两种解释的预测。最后，你来主持一轮匿名评议。
+
+> 两位都建议留一片先关灯加热。Codex 追问了一句，**这片还没照过灯，怎么知道要照着哪条曲线加热？**
+
+题目和读数是虚构的。两位成员确实独立作答、互相质疑，其中一位改变了方案。页面收录脱敏摘编，支持中英文切换，无需账号。想让自己的组员也试试，下载页面里的 `brief.json` 就能只带走题目。
+
+<details>
+<summary>第一次组会，我们先打了个招呼</summary>
 
 ![首次组会的脱敏重绘。Claude 想核对图表，Gemini 对异常点感兴趣，Grok Bot 愿意记下要点，Codex 负责动手验证。](docs/images/first-meeting.zh.png)
 
 *根据首次组会对话脱敏重绘。图中型号来自当时的账户环境，可用成员以你自己的接入情况为准。*
+
+</details>
 
 ## 把组员请到你的 Codex 里
 
